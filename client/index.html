@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageTurn - Reading Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="gradient-bg"></div>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Track. Focus. Finish.</p>
+      <h1>PageTurn</h1>
+      <p class="subtitle">Colorful insights, data-driven nudges, and weekly stats to keep you turning pages.</p>
+      <div class="cta-group">
+        <button id="open-auth" class="btn primary">Get Started</button>
+       
+      </div>
+    </div>
+    <div class="hero-card">
+      <p class="stat-label">Your Pace</p>
+      <h2 class="stat-value"><span id="weekly-rate">0</span> pages/day</h2>
+      <p class="stat-sub">Log progress to see how fast you’re turning pages.</p>
+    </div>
+  </header>
+
+  <main class="dashboard" hidden>
+    <section class="profile-panel">
+      <div class="profile-header">
+        <h2 id="profile-name">Reader</h2>
+        <p id="profile-genre" class="chip">Favorite Genre</p>
+      </div>
+      <p id="profile-email" class="muted"></p>
+      <button id="logout-btn" class="btn secondary">Logout</button>
+    </section>
+
+    <section class="books-panel">
+      <div class="panel-header">
+        <h3>Current Books</h3>
+        <button id="add-book-btn" class="btn small">+ Add Book</button>
+      </div>
+      <div id="books-list" class="books-grid"></div>
+    </section>
+    
+    <section class="books-panel">
+      <div class="panel-header">
+        <h3>Finished Books</h3>
+      </div>
+      <div id="finished-books-list" class="books-grid"></div>
+    </section>
+
+    <section class="log-panel">
+      <h3>Update Progress</h3>
+      <form id="progress-form">
+        <label>
+          Book
+          <select id="book-select"></select>
+        </label>
+        <label>
+          Current page
+          <input type="number" id="progress-page" min="1" required />
+        </label>
+        <button class="btn primary" type="submit">Log Progress</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="auth-dialog">
+    <form id="auth-form">
+      <h3>Create Account</h3>
+      <label>Username <input type="text" name="username" required /></label>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" required /></label>
+      <label>Favorite Genre <input type="text" name="favoriteGenre" /></label>
+      <button class="btn primary" type="submit">Sign Up</button>
+      <p class="muted">Already have an account? <a href="#" id="switch-login">Login</a></p>
+    </form>
+  </dialog>
+
+  <dialog id="book-dialog">
+    <form id="book-form">
+      <h3>Log a New Book</h3>
+      <label>Title <input type="text" name="title" required /></label>
+      <label>Total pages <input type="number" name="totalPages" min="1" required /></label>
+      <label>Start page <input type="number" name="startPage" min="1" value="1" /></label>
+      <label>Target date <input type="date" name="targetDate" /></label>
+      <button class="btn primary" type="submit">Save Book</button>
+    </form>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+
+</html>
+
